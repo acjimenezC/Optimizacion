@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from backend.service import OptimizationService
+from backend.ai_service import AIService
 
 # Inicializa la aplicación FastAPI
 app = FastAPI(
@@ -223,6 +224,22 @@ async def health_check():
     """Endpoint de verificación de salud"""
     return {"status": "healthy"}
 
+
+
+
+@app.get("/ai-feedback", tags=["ai"])
+async def ai_feedback():
+    """
+    Genera retroalimentación con IA a partir de la solución
+    de optimización usando datos reales del CSV.
+    """
+    optimization_result = OptimizationService.optimize_with_defaults()
+    feedback = AIService.generate_feedback(optimization_result)
+
+    return {
+        "optimization_result": optimization_result,
+        "ai_feedback": feedback
+    }
 
 if __name__ == "__main__":
     import uvicorn
