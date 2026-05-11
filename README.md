@@ -265,22 +265,6 @@ pip install pulp==2.7.0
 - The sensitivity analysis creates multiple model instances for efficiency
 - Frontend uses vanilla JavaScript (no build step required)
 
-## 📞 Support
 
-For issues or improvements, check:
-1. Backend logs in terminal
-2. Browser console (F12)
-3. API responses in network tab
 
-## 📄 License
 
-This project is provided as-is for educational purposes.
-
-## 👨‍💻 Author
-
-Senior Full-Stack Developer & Operations Research Expert
-
----
-
-**Last Updated**: May 4, 2024
-**Version**: 1.0.0
