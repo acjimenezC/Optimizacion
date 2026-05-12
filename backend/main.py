@@ -80,10 +80,11 @@ async def root():
     }
 
 
-@app.post("/optimize", response_model=OptimizeResponse, tags=["optimization"])
+@app.post("/optimize", tags=["optimization"])
 async def optimize(request: OptimizeRequest):
     """
     Ejecuta optimización con los coeficientes y capacidad especificados
+    PLUS retorna análisis de sensibilidad actualizado
     
     **Modelo Matemático:**
     
@@ -95,13 +96,28 @@ async def optimize(request: OptimizeRequest):
     - X1 ≥ 2*X3
     - X2 ≥ 2*X3
     - X1, X2, X3 ≥ 0
+    
+    **Respuesta incluye:**
+    - X1, X2, X3: Valores optimizados
+    - Z: Valor objetivo
+    - sensibilidad: Precios sombra y costos reducidos
     """
+    from solver.model import OptimizationModel
+    
+    # Obtener optimización
     result = OptimizationService.optimize(
         c1=request.c1,
         c2=request.c2,
         c3=request.c3,
         max_total=request.max_total
     )
+    
+    # Calcular sensibilidad con el modelo actual
+    model_obj = OptimizationModel(request.c1, request.c2, request.c3, request.max_total)
+    model_obj.create_model()
+    model_obj.model.solve()
+    result["sensibilidad"] = model_obj.get_sensitivity_analysis()
+    
     return result
 
 
@@ -240,6 +256,25 @@ async def ai_feedback():
         "optimization_result": optimization_result,
         "ai_feedback": feedback
     }
+
+
+@app.post("/ai-feedback-sensitivity", tags=["ai"])
+async def ai_feedback_sensitivity(request: dict):
+    """
+    Genera análisis de sensibilidad con IA o feedback local si falla
+    
+    Acepta los datos de sensibilidad y retorna análisis generado por IA.
+    Si no hay clave de OpenAI o hay error, retorna indicador para usar feedback local.
+    """
+    result = AIService.generate_sensitivity_feedback(request)
+    
+    return {
+        "success": result.get("success", False),
+        "error": result.get("error"),
+        "ai_sensitivity_feedback": result.get("feedback"),
+        "feedback": result.get("feedback")
+    }
+
 
 if __name__ == "__main__":
     import uvicorn

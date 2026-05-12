@@ -3,171 +3,303 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OPTIPY - Plataforma de Optimización de Programación Lineal</title>
+    <title>OPTIPY - Plataforma de Optimización Lineal</title>
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <div class="container">
-        <!-- Encabezado -->
-        <header class="header">
-            <div class="header-content">
-                <h1>OPTIPY</h1>
-                <p>Plataforma de Optimización de Programación Lineal</p>
-                <p class="subtitle">Maximiza Incentivos de Ventas usando el Método Simplex</p>
+    <!-- Encabezado Principal -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1>OPTIPY</h1>
+            <p class="subtitle">Plataforma de Optimización de Programación Lineal</p>
+            <p class="description">Maximiza incentivos de ventas usando el método Simplex</p>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="app-container">
+        <!-- ==================== SECCIÓN 1: MODELO MATEMÁTICO ==================== -->
+        <section class="section" id="section-modelo">
+            <div class="section-header">
+                <h2>SECCIÓN 1: MODELO MATEMÁTICO</h2>
+                <p class="section-description">Visualiza el modelo de optimización con datos reales del CSV</p>
             </div>
-        </header>
 
-        <!-- Contenido Principal -->
-        <main class="main-content">
-            <!-- Panel de Control -->
-            <section class="control-panel">
-                <h2>📊 Parámetros de Optimización</h2>
-                
-                <div class="parameters-grid">
-                    <!-- Coeficientes de Incentivo -->
-                    <div class="parameter-group">
-                        <label for="c1">Incentivo Senior (c1)</label>
-                        <input type="number" id="c1" value="5000" step="100">
-                        <span class="value-display" id="c1-display">5000</span>
-                    </div>
-
-                    <div class="parameter-group">
-                        <label for="c2">Incentivo Junior (c2)</label>
-                        <input type="number" id="c2" value="2500" step="100">
-                        <span class="value-display" id="c2-display">2500</span>
-                    </div>
-
-                    <div class="parameter-group">
-                        <label for="c3">Incentivo Aprendiz (c3)</label>
-                        <input type="number" id="c3" value="1000" step="100">
-                        <span class="value-display" id="c3-display">1000</span>
-                    </div>
-
-                    <div class="parameter-group">
-                        <label for="max-total">Capacidad Total Máxima</label>
-                        <input type="number" id="max-total" value="3000" step="100">
-                        <span class="value-display" id="max-total-display">3000</span>
-                    </div>
-                </div>
-
-                <!-- Botones de Acción -->
-                <div class="button-group">
-                    <button id="optimize-btn" class="btn btn-primary">
-                        <span class="btn-text">🚀 Ejecutar Optimización</span>
-                        <span class="loading-spinner" id="optimize-spinner" style="display: none;"></span>
-                    </button>
-                    <button id="sensitivity-btn" class="btn btn-secondary">
-                        <span class="btn-text">📈 Ejecutar Análisis de Sensibilidad</span>
-                        <span class="loading-spinner" id="sensitivity-spinner" style="display: none;"></span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- Sección de Resultados -->
-            <section class="results-section">
-                <h2>📋 Resultados de Optimización</h2>
-                
-                <div class="results-container">
-                    <!-- Tabla de Resultados -->
-                    <div class="results-card">
-                        <h3>Solución</h3>
-                        <table class="results-table">
-                            <tbody>
-                                <tr>
-                                    <td>Senior (X1)</td>
-                                    <td id="result-x1" class="result-value">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Junior (X2)</td>
-                                    <td id="result-x2" class="result-value">-</td>
-                                </tr>
-                                <tr>
-                                    <td>Aprendiz (X3)</td>
-                                    <td id="result-x3" class="result-value">-</td>
-                                </tr>
-                                <tr class="total-row">
-                                    <td>Incentivos Totales (Z)</td>
-                                    <td id="result-z" class="result-value">-</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Gráfico de Distribución -->
-                    <div class="chart-card">
-                        <h3>Distribución</h3>
-                        <canvas id="distributionChart" height="250"></canvas>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Sección de Análisis de Sensibilidad -->
-            <section class="sensitivity-section">
-                <h2>🔬 Configuración de Análisis de Sensibilidad</h2>
-                
-                <div class="sensitivity-controls">
-                    <div class="parameter-group">
-                        <label for="sens-min">Capacidad Mínima</label>
-                        <input type="number" id="sens-min" value="500" step="100">
-                    </div>
-
-                    <div class="parameter-group">
-                        <label for="sens-max">Capacidad Máxima</label>
-                        <input type="number" id="sens-max" value="3000" step="100">
-                    </div>
-
-                    <div class="parameter-group">
-                        <label for="sens-step">Tamaño de Paso</label>
-                        <input type="number" id="sens-step" value="250" step="50">
-                    </div>
-                </div>
-
-                <!-- Gráfico de Sensibilidad -->
-                <div class="chart-card full-width">
-                    <h3>Valor del Objetivo vs. Capacidad Total</h3>
-                    <canvas id="sensitivityChart" height="300"></canvas>
-                </div>
-            </section>
-
-            <!-- Sección de Información -->
-            <section class="info-section">
-                <h2>📐 Modelo Matemático</h2>
-                
-                <div class="info-card">
+            <div class="model-container">
+                <!-- Función Objetivo -->
+                <div class="model-card">
                     <h3>Función Objetivo</h3>
-                    <p class="formula">Maximizar: Z = c₁·X₁ + c₂·X₂ + c₃·X₃</p>
+                    <div class="formula">
+                        <p><strong>Maximizar:</strong> Z = c1·X1 + c2·X2 + c3·X3</p>
+                        <div id="modelo-objetivo" class="model-values">
+                            <!-- Se llena con JavaScript -->
+                        </div>
+                    </div>
                 </div>
 
-                <div class="info-card">
-                    <h3>Restricciones</h3>
-                    <ul class="constraints-list">
-                        <li>Capacidad: X₁ + X₂ + X₃ ≤ capacidad_máxima</li>
-                        <li>Jerarquía: X₁ ≥ X₂</li>
-                        <li>Jerarquía: X₁ ≥ 2·X₃</li>
-                        <li>Jerarquía: X₂ ≥ 2·X₃</li>
-                        <li>No-negatividad: X₁, X₂, X₃ ≥ 0</li>
-                    </ul>
-                </div>
-
-                <div class="info-card">
+                <!-- Variables de Decisión -->
+                <div class="model-card">
                     <h3>Variables de Decisión</h3>
-                    <ul class="variables-list">
-                        <li><strong>X₁</strong> = Paquetes vendidos por Senior</li>
-                        <li><strong>X₂</strong> = Paquetes vendidos por Junior</li>
-                        <li><strong>X₃</strong> = Paquetes vendidos por Aprendiz</li>
-                    </ul>
+                    <div id="modelo-variables" class="variables-list">
+                        <!-- Se llena con JavaScript -->
+                    </div>
                 </div>
-            </section>
-        </main>
 
-        <!-- Pie de Página -->
-        <footer class="footer">
-            <p>&copy; 2024 OPTIPY - Plataforma de Optimización de Programación Lineal</p>
-            <p>Backend: FastAPI + PuLP | Frontend: HTML5 + CSS3 + JavaScript Puro</p>
+                <!-- Restricciones -->
+                <div class="model-card">
+                    <h3>Restricciones</h3>
+                    <div id="modelo-restricciones" class="restrictions-list">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Datos Reales del CSV -->
+                <div class="model-card csv-data">
+                    <h3>Datos Reales del CSV</h3>
+                    <div id="modelo-datos-csv" class="csv-info">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Explicación Automática -->
+                <div class="model-card explanation">
+                    <h3>Explicación del Modelo</h3>
+                    <p id="modelo-explicacion" class="auto-explanation">
+                        El modelo busca maximizar la ganancia distribuyendo la capacidad entre los diferentes roles considerando restricciones de jerarquía.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 2: RESULTADO ÓPTIMO ==================== -->
+        <section class="section" id="section-resultados">
+            <div class="section-header">
+                <h2>SECCIÓN 2: RESULTADO ÓPTIMO</h2>
+                <p class="section-description">Valores óptimos calculados por el algoritmo Simplex</p>
+            </div>
+
+            <div class="results-container">
+                <!-- Punto Óptimo (X1, X2, X3) -->
+                <div class="result-card optimal-point">
+                    <h3>Punto Óptimo</h3>
+                    <div class="point-values">
+                        <div class="value-box">
+                            <span class="label">Senior (X1)</span>
+                            <span class="value" id="result-x1">-</span>
+                        </div>
+                        <div class="value-box">
+                            <span class="label">Junior (X2)</span>
+                            <span class="value" id="result-x2">-</span>
+                        </div>
+                        <div class="value-box">
+                            <span class="label">Aprendiz (X3)</span>
+                            <span class="value" id="result-x3">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solución Óptima (Z) -->
+                <div class="result-card optimal-solution">
+                    <h3>Solución Óptima</h3>
+                    <div class="z-value">
+                        <p class="z-label">Ganancia Máxima (Z)</p>
+                        <p class="z-number" id="result-z">-</p>
+                        <p class="z-formula" id="result-formula">-</p>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Distribución -->
+                <div class="result-card chart-section">
+                    <h3>Distribución de Recursos</h3>
+                    <canvas id="distributionChart" width="400" height="300"></canvas>
+                </div>
+
+                <!-- Verificación de Restricciones -->
+                <div class="result-card restrictions-check">
+                    <h3>Verificación de Restricciones</h3>
+                    <div id="verification-list" class="verification-items">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Interpretación Automática -->
+                <div class="result-card interpretation">
+                    <h3>Interpretación Automática</h3>
+                    <div id="auto-interpretation" class="interpretation-text">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 3: SIMULADOR ==================== -->
+        <section class="section" id="section-simulador">
+            <div class="section-header">
+                <h2>SECCIÓN 3: SIMULADOR (ANÁLISIS DE SENSIBILIDAD)</h2>
+                <p class="section-description">Modifica parámetros y simula escenarios</p>
+            </div>
+
+            <div class="simulator-container">
+                <!-- Parámetros Editables -->
+                <div class="parameters-card">
+                    <h3>Parámetros Editables</h3>
+                    <div class="params-grid">
+                        <div class="param-input">
+                            <label for="sim-c1">Ganancia Senior (c1)</label>
+                            <input type="number" id="sim-c1" value="5000" step="100">
+                            <span class="param-display" id="sim-c1-display">5000</span>
+                        </div>
+                        <div class="param-input">
+                            <label for="sim-c2">Ganancia Junior (c2)</label>
+                            <input type="number" id="sim-c2" value="2500" step="100">
+                            <span class="param-display" id="sim-c2-display">2500</span>
+                        </div>
+                        <div class="param-input">
+                            <label for="sim-c3">Ganancia Aprendiz (c3)</label>
+                            <input type="number" id="sim-c3" value="1000" step="100">
+                            <span class="param-display" id="sim-c3-display">1000</span>
+                        </div>
+                        <div class="param-input">
+                            <label for="sim-max-total">Capacidad Total</label>
+                            <input type="number" id="sim-max-total" value="3000" step="100">
+                            <span class="param-display" id="sim-max-total-display">3000</span>
+                        </div>
+                    </div>
+                    <button id="simulate-btn" class="btn btn-simulate">
+                        👉 Simular Cambios
+                    </button>
+                </div>
+
+                <!-- Resultados de Simulación -->
+                <div class="simulation-results">
+                    <h3>Resultados de la Simulación</h3>
+                    <div class="results-grid">
+                        <div class="sim-result-box">
+                            <span class="sim-label">X1 Simulado</span>
+                            <span class="sim-value" id="sim-result-x1">-</span>
+                        </div>
+                        <div class="sim-result-box">
+                            <span class="sim-label">X2 Simulado</span>
+                            <span class="sim-value" id="sim-result-x2">-</span>
+                        </div>
+                        <div class="sim-result-box">
+                            <span class="sim-label">X3 Simulado</span>
+                            <span class="sim-value" id="sim-result-x3">-</span>
+                        </div>
+                        <div class="sim-result-box">
+                            <span class="sim-label">Z Simulado</span>
+                            <span class="sim-value" id="sim-result-z">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparación Antes-Después -->
+                <div class="comparison-card">
+                    <h3>Comparación: Antes vs Después</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Variable</th>
+                                <th>Antes</th>
+                                <th>Después</th>
+                                <th>Cambio</th>
+                                <th>Variación %</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>X1 (Senior)</td>
+                                <td id="comp-x1-before">-</td>
+                                <td id="comp-x1-after">-</td>
+                                <td id="comp-x1-change">-</td>
+                                <td id="comp-x1-percent">-</td>
+                            </tr>
+                            <tr>
+                                <td>X2 (Junior)</td>
+                                <td id="comp-x2-before">-</td>
+                                <td id="comp-x2-after">-</td>
+                                <td id="comp-x2-change">-</td>
+                                <td id="comp-x2-percent">-</td>
+                            </tr>
+                            <tr>
+                                <td>X3 (Aprendiz)</td>
+                                <td id="comp-x3-before">-</td>
+                                <td id="comp-x3-after">-</td>
+                                <td id="comp-x3-change">-</td>
+                                <td id="comp-x3-percent">-</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td>Z (Ganancia Total)</td>
+                                <td id="comp-z-before">-</td>
+                                <td id="comp-z-after">-</td>
+                                <td id="comp-z-change">-</td>
+                                <td id="comp-z-percent">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Retroalimentación Automática -->
+                <div class="feedback-card">
+                    <h3>Retroalimentación Automática</h3>
+                    <div id="auto-feedback" class="feedback-messages">
+                        <p class="feedback-placeholder">Realiza una simulación para ver el análisis automático</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 4: SENSIBILIDAD AVANZADA ==================== -->
+        <section class="section" id="section-sensibilidad">
+            <div class="section-header">
+                <h2>SECCIÓN 4: ANÁLISIS DE SENSIBILIDAD AVANZADO</h2>
+                <p class="section-description">Precios sombra, costos reducidos y rangos de sensibilidad</p>
+            </div>
+
+            <div class="sensitivity-container">
+                <!-- Precios Sombra -->
+                <div class="sensitivity-card shadow-prices">
+                    <h3>Precios Sombra (Dual Values)</h3>
+                    <p class="card-description">Cambio en Z por aumento unitario de la restricción</p>
+                    <div id="shadow-prices-list" class="prices-list">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Costos Reducidos -->
+                <div class="sensitivity-card reduced-costs">
+                    <h3>Costos Reducidos (Reduced Costs)</h3>
+                    <p class="card-description">Penalización por hacer una variable no-básica positiva</p>
+                    <div id="reduced-costs-list" class="costs-list">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Análisis de Sensibilidad Gráfico -->
+                <div class="sensitivity-card chart-sensitivity">
+                    <h3>Ganancia vs Capacidad Total</h3>
+                    <canvas id="sensitivityChart" width="400" height="300"></canvas>
+                </div>
+
+                <!-- Rangos de Sensibilidad -->
+                <div class="sensitivity-card ranges">
+                    <h3>Rangos de Sensibilidad</h3>
+                    <div id="sensitivity-ranges" class="ranges-list">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BARRA DE ESTADO ==================== -->
+        <footer class="status-bar">
+            <p id="status-message">Esperando acciones del usuario...</p>
+            <p id="status-timestamp"></p>
         </footer>
-    </div>
+    </main>
 
+    <!-- Scripts -->
     <script src="app.js"></script>
 </body>
 </html>
