@@ -2,7 +2,7 @@
 
 A complete web platform implementing a Linear Programming optimization model using the Simplex method, with a fully interactive frontend.
 
-## 🎯 Objective
+## Objective
 
 Optimize the number of packages sold by three types of marketing employees to maximize total incentives:
 
@@ -10,7 +10,7 @@ Optimize the number of packages sold by three types of marketing employees to ma
 - **X2**: Junior (Incentive: 2500)
 - **X3**: Aprendiz (Incentive: 1000)
 
-## 📐 Mathematical Model
+## Mathematical Model
 
 ### Decision Variables
 
@@ -43,7 +43,7 @@ Maximize: Z = 5000*X1 + 2500*X2 + 1000*X3
    X1, X2, X3 ≥ 0
    ```
 
-## 🧱 Architecture
+## Architecture
 
 ```
 OPTIPY/
@@ -63,7 +63,7 @@ OPTIPY/
 └── README.md           # This file
 ```
 
-## ⚙️ Tech Stack
+## Tech Stack
 
 ### Backend
 - **FastAPI** - Modern web framework
@@ -76,7 +76,7 @@ OPTIPY/
 - **Vanilla JavaScript** - No frameworks
 - **Chart.js** - Interactive charts
 
-## 🚀 Installation
+## Installation
 
 ### 1. Install Python Dependencies
 
@@ -88,7 +88,7 @@ pip install -r requirements.txt
 
 Ensure all files are in their correct locations as shown in the architecture above.
 
-## ▶️ Running the Application
+## Running the Application
 
 ### Start the Backend
 
@@ -112,7 +112,7 @@ Or use any HTTP server:
 python -m http.server 8001 --directory Frontend
 ```
 
-## 📊 API Endpoints
+## API Endpoints
 
 ### 1. POST `/optimize`
 
@@ -181,7 +181,7 @@ Health check endpoint.
 }
 ```
 
-## 🎛️ Frontend Features
+## Frontend Features
 
 ### Input Controls
 
@@ -192,8 +192,8 @@ Health check endpoint.
 
 ### Buttons
 
-- **🚀 Run Optimization**: Solves the model with current parameters
-- **📈 Run Sensitivity Analysis**: Analyzes how results change with capacity variation
+- **Run Optimization**: Solves the model with current parameters
+- **Run Sensitivity Analysis**: Analyzes how results change with capacity variation
 
 ### Results Display
 
@@ -201,7 +201,7 @@ Health check endpoint.
 2. **Distribution Chart**: Bar chart showing package distribution
 3. **Sensitivity Chart**: Line chart showing Z vs. total capacity
 
-## 🔄 Workflow
+## Workflow
 
 1. **Set Parameters**: Adjust incentive coefficients and capacity
 2. **Run Optimization**: Click "Run Optimization" to solve
@@ -209,28 +209,28 @@ Health check endpoint.
 4. **Sensitivity Analysis**: Click "Run Sensitivity Analysis" to see how results change with capacity
 5. **Modify & Analyze**: Change parameters and run again for different scenarios
 
-## 🧪 Code Quality
+## Code Quality
 
-- ✅ Modular structure separating concerns
-- ✅ Clear comments and documentation
-- ✅ No hardcoded values - all parameters are dynamic
-- ✅ Proper error handling
-- ✅ CORS enabled for frontend-backend communication
-- ✅ Responsive design for mobile and desktop
+- Modular structure separating concerns
+- Clear comments and documentation
+- No hardcoded values - all parameters are dynamic
+- Proper error handling
+- CORS enabled for frontend-backend communication
+- Responsive design for mobile and desktop
 
-## 📋 Features
+## Features
 
-- ✅ Interactive optimization solver
-- ✅ Dynamic parameter adjustment
-- ✅ Sensitivity analysis with variable ranges
-- ✅ Real-time chart updates
-- ✅ Loading indicators during computation
-- ✅ Professional dashboard UI
-- ✅ Complete mathematical model implementation
-- ✅ RESTful API design
-- ✅ Responsive mobile design
+- Interactive optimization solver
+- Dynamic parameter adjustment
+- Sensitivity analysis with variable ranges
+- Real-time chart updates
+- Loading indicators during computation
+- Professional dashboard UI
+- Complete mathematical model implementation
+- RESTful API design
+- Responsive mobile design
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Backend won't start
 
@@ -258,29 +258,13 @@ pip uninstall pulp
 pip install pulp==2.7.0
 ```
 
-## 📝 Notes
+## Notes
 
 - The solver uses PuLP's default solver (CBC)
 - All constraints must be satisfied for a feasible solution
 - The sensitivity analysis creates multiple model instances for efficiency
 - Frontend uses vanilla JavaScript (no build step required)
 
-## 📞 Support
 
-For issues or improvements, check:
-1. Backend logs in terminal
-2. Browser console (F12)
-3. API responses in network tab
 
-## 📄 License
 
-This project is provided as-is for educational purposes.
-
-## 👨‍💻 Author
-
-Senior Full-Stack Developer & Operations Research Expert
-
----
-
-**Last Updated**: May 4, 2024
-**Version**: 1.0.0

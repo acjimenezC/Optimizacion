@@ -1,6 +1,6 @@
-# 🎯 OPTIPY - GUÍA COMPLETA DEL FRONTEND
+# OPTIPY - GUÍA COMPLETA DEL FRONTEND
 
-## 📋 ÍNDICE
+## ÍNDICE
 1. [Instalación y Ejecución](#instalación-y-ejecución)
 2. [Estructura del Frontend](#estructura-del-frontend)
 3. [Secciones de la Interfaz](#secciones-de-la-interfaz)
@@ -10,7 +10,7 @@
 
 ---
 
-## 🚀 INSTALACIÓN Y EJECUCIÓN
+## INSTALACIÓN Y EJECUCIÓN
 
 ### PASO 1: Asegúrate que el Backend esté ejecutándose
 
@@ -41,7 +41,7 @@ http://localhost:8080/index_new.html
 
 ---
 
-## 📁 ESTRUCTURA DEL FRONTEND
+## ESTRUCTURA DEL FRONTEND
 
 ```
 Frontend/
@@ -60,9 +60,9 @@ Frontend/
 
 ---
 
-## 🎨 SECCIONES DE LA INTERFAZ
+## SECCIONES DE LA INTERFAZ
 
-### 🔵 SECCIÓN 1: MODELO MATEMÁTICO
+### SECCIÓN 1: MODELO MATEMÁTICO
 
 **¿Qué muestra?**
 - Función objetivo con coeficientes REALES del CSV
@@ -89,7 +89,7 @@ DATOS REALES DEL CSV:
 
 ---
 
-### 🟢 SECCIÓN 2: RESULTADO ÓPTIMO
+### SECCIÓN 2: RESULTADO ÓPTIMO
 
 **¿Qué muestra?**
 - Punto óptimo (X1, X2, X3)
@@ -125,7 +125,7 @@ VERIFICACIÓN:
 
 ---
 
-### 🟣 SECCIÓN 3: SIMULADOR (ANÁLISIS DE SENSIBILIDAD)
+### SECCIÓN 3: SIMULADOR (ANÁLISIS DE SENSIBILIDAD)
 
 **¿Qué permite?**
 - Modificar coeficientes (c1, c2, c3)
@@ -151,13 +151,13 @@ VERIFICACIÓN:
    - Retroalimentación automática
 
 **Ejemplo de Retroalimentación:**
-- ✅ "¡Excelente! La ganancia total aumentó un 15.3%"
-- 🔄 "La estrategia óptima cambió debido a los nuevos parámetros"
-- ⚠️ "La capacidad es el recurso limitante"
+- "Excelente! La ganancia total aumentó un 15.3%"
+- "La estrategia óptima cambió debido a los nuevos parámetros"
+- "La capacidad es el recurso limitante"
 
 ---
 
-### 📈 SECCIÓN 4: ANÁLISIS DE SENSIBILIDAD AVANZADO
+### SECCIÓN 4: ANÁLISIS DE SENSIBILIDAD AVANZADO
 
 **¿Qué muestra?**
 - **Precios Sombra (Dual Values):** Cambio en Z por aumento unitario de capacidad
@@ -167,25 +167,23 @@ VERIFICACIÓN:
 
 **Interpretación:**
 
-```
 PRECIOS SOMBRA:
 - Capacidad Total: 4567.89
-  → Si aumentas capacidad en 1 unidad, Z aumenta en $4567.89
+  => Si aumentas capacidad en 1 unidad, Z aumenta en $4567.89
   
 - Senior vs Junior: 0
-  → Esta restricción no es limitante
+  => Esta restricción no es limitante
 
 COSTOS REDUCIDOS:
-- X1: 0 (✓ En la base)
-  → X1 está en la solución óptima
+- X1: 0 (En la base)
+  => X1 está en la solución óptima
   
-- X2: 234.56 (✗ Fuera base)
-  → Para incluir X2, necesitarías reducir su costo en $234.56
-```
+- X2: 234.56 (Fuera base)
+  => Para incluir X2, necesitarías reducir su costo en $234.56
 
 ---
 
-## ⚙️ CARACTERÍSTICAS PRINCIPALES
+## CARACTERÍSTICAS PRINCIPALES
 
 ### 1. **Carga de Datos Automática del CSV**
 ```javascript
@@ -216,7 +214,7 @@ COSTOS REDUCIDOS:
 
 ---
 
-## 🎯 FLUJO DE USO
+## FLUJO DE USO
 
 ### Opción A: **Usuario que quiere entender el modelo**
 
@@ -256,7 +254,7 @@ COSTOS REDUCIDOS:
 
 ---
 
-## 💡 EXPLICACIONES AUTOMÁTICAS
+## EXPLICACIONES AUTOMÁTICAS
 
 ### Modelo Matemático
 
@@ -299,7 +297,7 @@ if (total ≥ 0.95 × max_total) {
 
 ---
 
-## 📊 EJEMPLO COMPLETO DE USO
+## EJEMPLO COMPLETO DE USO
 
 ### Escenario: Analizar Impacto de Cambio Salarial
 
@@ -348,7 +346,7 @@ if (total ≥ 0.95 × max_total) {
 
 ---
 
-## 🔧 TROUBLESHOOTING
+## TROUBLESHOOTING
 
 ### "Error: Cannot fetch from localhost:8000"
 **Solución:** Asegúrate que el backend esté corriendo
@@ -367,7 +365,7 @@ uvicorn backend.main:app --reload
 
 ---
 
-## 📚 REFERENCIAS TÉCNICAS
+## REFERENCIAS TÉCNICAS
 
 ### Métodos del Backend Utilizados
 
@@ -413,15 +411,3 @@ uvicorn backend.main:app --reload
 
 ---
 
-## 📞 CONTACTO Y SOPORTE
-
-Para reportar issues o sugerencias:
-- Revisa `backend/main.py` y `app_new.js`
-- Verifica logs en la consola del navegador (F12)
-- Revisa logs del backend en terminal
-
----
-
-**Versión:** 1.0.0  
-**Última actualización:** Mayo 6, 2026  
-**Desarrollador:** OPTIPY Team
