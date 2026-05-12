@@ -57,7 +57,7 @@ class SensitivityRequest(BaseModel):
     step: float = 250
 
 
-class SensitivityDataPoint(BaseModel):
+class SensitivityDataPoint(BaseMode l):
     """Punto de datos individual en análisis de sensibilidad"""
     total: float
     Z: float
